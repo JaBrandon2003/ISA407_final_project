@@ -1,0 +1,28 @@
+# ---- Python / uv ----
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+coverage.xml
+htmlcov/
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# ---- 环境变量与密钥 ----
+.env
+.env.*
+!.env.example
+
+# ---- 基础设施数据（不要提交） ----
+deploy/volumes/
+deploy/.env
+
+# ---- 本地数据与日志 ----
+data/wechat_articles/
+*.log

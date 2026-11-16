@@ -1,0 +1,22 @@
+[project]
+name = "campus-agent"
+version = "0.1.0"
+description = "校园助手 Agent（RAG + LangGraph + FastAPI + Vue3）"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv.workspace]
+members = ["apps/api", "packages/*"]
+
+[tool.uv.sources]
+campus-api = { workspace = true }
+campus-rag = { workspace = true }
+campus-agent-core = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+    "ruff>=0.6",
+]
