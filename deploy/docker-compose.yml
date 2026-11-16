@@ -134,6 +134,21 @@ services:
       retries: 5
     logging: *default-logging
 
+  # ---------- Milvus 可视化管理界面（Attu） ----------
+  attu:
+    image: zilliz/attu:v2.4
+    container_name: campus-attu
+    restart: unless-stopped
+    environment:
+      MILVUS_URL: milvus:19530
+    ports:
+      - "0.0.0.0:8002:3000"
+    networks: [campus-net]
+    depends_on:
+      milvus:
+        condition: service_healthy
+    logging: *default-logging
+
 networks:
   campus-net:
     driver: bridge
