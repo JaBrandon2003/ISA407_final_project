@@ -32,6 +32,7 @@ def get_s3():
     global _s3
     if _s3 is None:
         import boto3
+        from botocore.config import Config
 
         _s3 = boto3.client(
             "s3",
@@ -39,6 +40,11 @@ def get_s3():
             aws_access_key_id=settings.s3_access_key,
             aws_secret_access_key=settings.s3_secret_key,
             region_name=settings.s3_region,
+            config=Config(
+                s3={"addressing_style": "path"},
+                signature_version="s3v4",
+                retries={"max_attempts": 2},
+            ),
         )
     return _s3
 

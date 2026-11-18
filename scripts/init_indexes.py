@@ -5,7 +5,7 @@ from pymongo import ASCENDING, DESCENDING, MongoClient
 
 INDEXES: dict[str, list[tuple[list[tuple[str, int]], dict]]] = {
     "users": [
-        ([("email", ASCENDING)], {"unique": True, "name": "uniq_email"}),
+        ([("external_id", ASCENDING)], {"unique": True, "name": "uniq_external_id"}),
     ],
     "sessions": [
         ([("user_id", ASCENDING), ("updated_at", DESCENDING)], {"name": "user_updated"}),

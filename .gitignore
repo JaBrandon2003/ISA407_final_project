@@ -19,6 +19,12 @@ dist/
 .env.*
 !.env.example
 
+# 本地邮箱授权码
+qq邮箱授权码.txt
+*apiKey*
+*apikey*
+*.pem
+
 # ---- 基础设施数据（不要提交） ----
 deploy/volumes/
 deploy/.env

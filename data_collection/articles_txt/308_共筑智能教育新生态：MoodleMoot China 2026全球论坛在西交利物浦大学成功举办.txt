@@ -1,0 +1,83 @@
+共筑智能教育新生态：MoodleMoot China 2026全球论坛在西交利物浦大学成功举办
+
+由西交利物浦大学主办、西浦学习超市及西浦产业家学院数字化转型研究中心承办的MoodleMoot China 2026全球论坛在西交利物浦大学圆满举行。本次大会以 “AI Meets Digital Teaching: The Moodle Ecosystem in Action”（Moodle生态中数智教学的AI赋能实践）为主题，汇聚全球教育科技领域的专家学者与实践者，共同探讨人工智能与数字教学深度融合的前沿议题。
+
+作为Moodle官方授权的国际会议，本届论坛不仅是Moodle社区的年度盛会，更成为展现中国高校在开源教育生态中创新实践的重要窗口。
+
+MoodleMoot China 2026 was successfully held today at Xi'an Jiaotong-Liverpool University, bringing together global edtech leaders to explore the intersection of artificial intelligence and digital teaching.
+
+Under the theme "AI Meets Digital Teaching: The Moodle Ecosystem in Action", the conference was hosted by XJTLU and organised by XJTLU Learning Mall and XJTLU CIE Digital Transformation Research Centre. As an official Moodle-sanctioned event, the forum showcased how Chinese higher education is contributing to the global open-source education ecosystem.
+
+MoodleMoot China 2026 论坛现场
+
+从工具到社区：西浦的数字化探索之路
+XJTLU's Digital Journey
+
+Moodle是全球三大主流学习管理系统之一，也是其中唯一的开源平台。西交利物浦大学自建校之初便选择基于Moodle构建自有学习平台，历经持续迭代，逐步形成了覆盖教学、学习、评估、管理等全流程的数字化支撑体系。
+
+如今，西浦学习超市的 Learning Mall Core 已服务数万师生，并持续反哺Moodle全球开源社区，成为颇具影响力的应用案例之一。从单一工具到开放生态，西浦的数字化探索路径，为高校如何基于开源平台构建自主可控的数字教育基础设施提供了可参照的范本。
+
+Moodle stands as the world's only major open-source Learning Management System alongside Canvas and Blackboard. Since its founding, XJTLU has built its digital infrastructure on Moodle, evolving the Learning Mall Core into a comprehensive platform serving tens of thousands of students and faculty. Today, it is recognised as one of the most influential Moodle implementations globally.
+
+AI赋能教学：从理念到实践的多维探索
+
+Conference Highlights
+
+围绕“AI如何真正赋能教学”这一核心命题，论坛嘉宾从不同维度展开深度分享。
+
+在战略层面，Moodle创始人Martin Dougiamas与首席产品官Marie Achour分别阐述了开源平台在AI时代的演进方向，以及Moodle如何通过AI子系统赋能教学辅助、内容生成与学习分析。来自华南师范大学的穆肃教授则从学术视角，分享了生成式人工智能技术推动教学创新的前沿研究。
+
+在实践层面，来自澳门科技大学、宁波诺丁汉大学和西交利物浦大学的多位一线教育者与技术专家，以及来自Poodll、韬视信息等科技公司的行业领袖带来了真实场景中的探索成果。从AI赋能语言教学的现场演示，到基于LMS数据的教学流程优化，从系统升级的实战经验，到AI应用准备的方法论框架，每一场分享都指向同一个目标：让技术真正服务于教与学。
+
+论坛特别设置的圆桌环节，嘉宾围绕“从数据到决策”展开深入对话，探讨如何打通教育数字化转型的“最后一公里”，让数据驱动的教学优化在日常场景中落地。
+
+The conference examined how AI is reshaping education through strategic vision and practical application. Discussions explored the evolution of open-source learning platforms in the AI era, the integration of generative AI into teaching practices, and real-world implementations of AI-powered language instruction and data-driven teaching optimisation.
+
+A roundtable session brought together experts to address how institutions can bridge the gap between data and decision-making in everyday educational practice.
+
+不止于技术：构建可持续的教育创新生态
+Beyond Technology
+
+论坛中一个引发广泛共鸣的议题是：技术创新如何避免“昙花一现”，真正融入日常教学实践？基于西浦多年的教育实践与研究，我们认为只有当教育者真正理解并认同技术背后的教学价值，创新才有可能从“被采纳”走向“习惯化”。
+
+这也呼应了本次论坛的深层主题：教育的数字化转型，不仅是技术升级，更是理念更新、能力建设和生态重构的系统工程。从教育技术与教学团队的协同创新，到跨机构、跨文化的经验互鉴，论坛的每一场对话都在追问同一个问题：如何让技术赋能教育，而非教育被技术定义。
+
+作为主办方，西交利物浦大学与西浦学习超市以本次论坛为契机，进一步强化了自身在教育数字化领域的连接者角色。在中外合作办学的独特土壤中生长的西浦经验，正在为全球教育开源社区贡献来自中国的实践智慧。
+
+正如论坛欢迎词中所言：“愿今日的交流与碰撞，为您带来启发、连接与力量。”这场关于AI与教育未来的对话，将在每一位参与者的日常工作中，继续生长。
+
+A key theme emerged throughout the day: sustainable innovation requires more than tools —— it demands that educators find genuine meaning in new practices. Long-term research presented at the forum highlighted how "meaning-making" transforms adoption into habitual use.
+
+The conversations reinforced that digital transformation is ultimately about people, culture, and ecosystems, not just technology.
+
+关于主办方：西交利物浦大学
+About the Organisers
+
+西交利物浦大学是经教育部批准、由西安交通大学和英国利物浦大学合作创立的中外合作大学，被誉为“中外合作大学的标杆”和“中国高等教育改革的探路者”。
+
+西浦学习超市是大学重要的创新引擎与校企合作窗口，致力于构建连接全球学习资源的智能教育生态，推动终身学习与教育创新。
+
+西浦产业家学院数字化转型研究中心致力于成为数字化转型领域的知识与创新中心。中心聚焦“数据+”融合模式，通过深入研究和跨学科合作，为组织提供数字化技术咨询、战略规划、解决方案实施及人才培养等服务，积极构建数字化转型大生态圈，促进产业链协同共生，助力产业数字化与数字产业化发展。
+
+Xi'an Jiaotong-Liverpool University is a pioneering Sino-foreign cooperative university established by Xi'an Jiaotong University (China) and the University of Liverpool (UK), recognised as a benchmark for international higher education in China.
+
+XJTLU Learning Mall serves as the university's innovation hub for digital education, connecting global learning resources and advancing lifelong learning through its Moodle-based platform serving thousands of users.
+
+XJTLU CIE Digital Transformation Research Centre focuses on "Data+" integration, providing research, consulting, and talent development to help organisations navigate digital transformation across industries.
+
+记者、编辑、新媒体：吴翊庭
+
+监制：张丹妮
+
+西交利物浦大学学习超市不仅集聚大学的创新、研发、创业，也是大学知识项目交流和企业伙伴合作的重要窗口。西浦学习超市基于全球市场的发展和演变，不断制定并重新评估其发展战略，推动大学与海内外创新型高校、机构及各行业企业共同建立互惠共享的学术、科研及商务合作关系。
+
+合作联系：
+partners@learningmall.cn
+
+访问我们：
+
+learningmall.cn
+
+西浦创业家学院（太仓）物联网学院迎来新院长！
+
+在西浦听讲座 | 智能机器人+新型传感工具，解锁海洋探索新可能！

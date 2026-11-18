@@ -1,0 +1,235 @@
+新生必读 | 西浦IT萌新攻略（2026版）
+
+新学期开学啦！
+
+西浦IT服务中心作为管理信息技术与系统办公室（MITS）对外的IT服务窗口，很高兴为师生们提供优质的IT服务。
+
+为帮助大家快速融入数字化校园生活，我们特地准备了这份2026版《西浦IT萌新攻略》。
+
+🎁✨我们还准备了
+
+新生开学季小礼品❗️
+
+（请查看文末活动介绍），快快转发给同学，参与活动吧～
+
+新生必读指南
+
+01
+
+XJTLU账号
+
+Link: https://sso.xjtlu.edu.cn
+
+每一位加入西浦大家庭的同学都会拥有一个专属的西浦账号，学生账号通常采用以下命名规则。
+在正式开始使用前，请先完成账号激活。
+
+为加强校园信息安全，账号已启用二次认证功能。
+支持的验证方式包括：
+1️⃣ 手机短信验证码
+2️⃣ 个人邮箱验证码
+3️⃣ OTP 动态口令（通过XJTLU OTP 小程序 或 Microsoft Authenticator生成）
+
+阅读更多
+
+How can I activate XJTLU Account?
+Self-service for XJTLU Account
+
+02
+
+邮箱
+
+XJTLU Webmail: 
+https://mail.xjtlu.edu.cn
+
+西浦邮箱是西浦人的必备工具。学校的官方通知一般以邮件的形式进行传达，西浦学生需要养成每日查看邮箱的习惯，以避免错过学校的重要通知。
+
+阅读更多
+
+How to setup email on Phones
+XJTLU Email MFA Login Guide
+
+03
+
+网络
+
+如何登录:
+使用无线设备搜索并连接到校园无线网络（XJTLU）；
+
+打开浏览器，认证页面会自动弹出。如果认证页面自动弹出失败，你可以输入认证页面的地址：https://netauth.xjtlu.edu.cn；
+
+输入用户名和密码登录（限绑定5台设备）。
+
+✨ 小贴士 ✨
+
+1
+
+如果是私人设备，建议勾选“Remember this device”，以提高便捷性。
+
+2
+
+如苹果设备用户出现校园网络频繁要求认证的情况，请关闭地址轮替功能
+
+阅读更多
+
+XJTLU Campus Network User Manual
+
+往期推文:
+“一劳永逸”的校园网无感知认证：
+苹果设备却"反复折腾"，咋回事？
+
+04
+
+学生ID卡
+
+学生ID卡可用于
+
+1
+
+进出图书馆以及借阅服务
+
+2
+
+自助打印
+
+3
+
+乘坐苏州公交与地铁（由苏州市民卡支付有限公司支持）
+
+丢卡或损坏，如何补办？
+
+👉 https://esupport.xjtlu.edu.cn/faq/260
+
+阅读更多
+
+XJTLU ID Card Introduction
+
+05
+
+自助打印 
+
+Link: https://print.xjtlu.edu.cn
+
+提交方式
+
+方法1: 客户端打印
+方法2: 通过西浦邮箱打印
+方法3: 网页打印
+
+如何在机器上获取打印作业
+
+方法1: 使用西浦校园卡刷卡
+方法2: 通过虚拟码进行登录
+
+阅读更多
+
+Student Self-Service Printing Guide
+
+往期推文:
+打印系统已完成升级！新版打印指南速查
+
+06
+
+西浦云盘
+
+Link: https://box.xjtlu.edu.cn
+
+功能：访问和存储文件
+个人存储空间大小：100GB
+
+阅读更多
+
+BOX User Guidelines for Students
+
+07
+
+IT资源
+
+08
+
+公共计算机实验室
+
+计算机实验室
+
+计算机实验室的电脑均预装微软Windows或苹果Mac系统，并配备了丰富的教学软件。同学们可使用XJTLU账号登录；
+
+开放时间：教学周每天8:00至22:00。节假日：请关注MITS Notice；
+
+物品清理：教学周的上午8:00-8:30随机清理房间内个人物品，离开实验室时，请带走个人物品。更多信息请见MITS张贴的计算机实验室管理规定。
+
+阅读更多
+
+Computer Lab Locations
+Software list in teaching computer labs
+
+09
+
+校园信息安全提示
+
+请注意保护个人信息，谨防网络诈骗，妥善保护个人账号及密码安全。校园网内请勿使用海外网络代理软件，此类行为违反国家相关管理规定，同时可能带来账号泄露、数据泄露等网络安全风险。
+
+信息安全素养课程免费领
+
+👉https://premiumpro.learningmall.cn/gain/coupon_receive?token=365B72A5F299DFF02CD65508850BB709 
+
+Check 
+ Here
+
+以上内容相关视频👇XJTLU IT Essentials: A Guide for New Students | LM Core
+
+新生开学季福利来啦
+
+🎁  活动规则
+
+集赞 30 个 博德船长系列文具一件
+
+转发本推文至朋友圈集赞并设置公开至兑换礼品之日, 关注「西浦 IT 服务中心」公众号 
+
+本活动仅限西浦 2026 级新生参加
+每人限领 1 份，仅可参与一次
+礼品共计 150 份，数量有限，先到先得，领完即止
+
+🕒领奖时间：2026 年 9 月 4 日13:00‑17:00 
+📍领奖地点：IT 服务中心（CB956A）
+ ✅领奖要求：到场请出示朋友圈原文（不接受截图），并携带西浦学生卡进行登记核验
+
+* 本次活动最终解释权归 MITS 所有。
+
+如果在校园 IT 使用上遇到问题，
+欢迎持续关注我们公众号获取更多干货！
+
+联系我们 Contact Us
+
+XJTLU IT Service Centre
+
+is the central hub that connects all IT services on campus. 
+Please feel free to submit IT requests here: https://esupport.xjtlu.edu.cn/ticket/create/step1
+
+SIP
+
+Email: IT@xjtlu.edu.cn
+TEL:  0512 - 88161250
+Location: Room 956A, Central Building
+
+Service Hour: 9:00-12:00, 13:00-17:00 on weekdays
+
+SIP- Student IT Helpdesk
+
+The Student IT Helpdesk provides software installations and consulting services to students.
+Location: Library 4th Floor, Central Building
+Service Hour: 9:00-17:00, 18:00-21:00 on weekdays; 9:00-17:00 on weekend (Teaching weeks only)
+
+XEC
+
+Email: IT.TC@xjtlu.edu.cn
+TEL:  0512 - 88970505
+Location: Reception 11/12, H Building
+
+Service Hour: 9:00-12:00, 13: 00-17:00 on weekdays
+
+编辑：Xinyan Yu
+新媒体：Xinyan Yu
+监制：Yiwei Zeng, Li Pan
+
+苏州，我们来了！欢迎1400余名国际新生和港澳台新生加入西浦！
+
+从单边传递到双向对话：“西浦何为”入学教育赋能新生开启成长新篇

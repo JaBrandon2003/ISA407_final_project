@@ -1,0 +1,159 @@
+AI安全预警：别被AI“偷”隐私、“翻”钱包！
+
+紧急提醒！
+
+2026年多模态AI、AI换脸/语音技术等全面普及，一边是你上传的论文、简历被悄悄“窃取”，一边是AI诈骗套路升级专盯大学生，已有同学踩坑！速转提醒身边人！
+
+In 2026, multimodal AI, deepfake, and voice cloning technologies have become widespread. On one hand, the papers and resumes you upload could be quietly “stolen”; on the other hand, AI-powered scams are getting more sophisticated and targeting students — some have already fallen victim. Share this now to alert those around you!
+
+两大AI高危陷阱，同学们最易中招
+
+Two High-Risk AI Traps Students Are Most Likely to Fall Into
+
+陷阱一
+
+AI“偷数据”
+——你传的每一句话，都可能被泄露贩卖
+
+很多同学习惯用AI润色论文、生成简历、处理课程资料，但殊不知，你上传的每一段文字、每一张图片，都可能被用于模型训练、非法贩卖，甚至泄露个人隐私和科研秘密！
+
+绝对禁止上传的4类敏感内容（划重点❗️）
+
+1️⃣ 未公开的论文、实验数据、科研源码（可能被窃取盗用）
+2️⃣ 身份证、学号、家庭住址、银行卡信息（隐私泄露易被精准诈骗）
+3️⃣ 校园内部文件、课程笔记、考试相关内容（可能包含版权材料或教学专有内容，不适合外传）
+4️⃣ 简历中的隐私信息（如家庭电话、实习涉密内容，可能被不法分子利用）
+
+AI “Stealing Your Data” 
+— Everything You Upload Could Be Leaked or Sold
+
+Many students use AI to polish papers, generate resumes, and process course materials. But what you may not realize is that every piece of text and every image you upload could be used for model training, illegally sold, or even leak your personal privacy and research secrets!
+
+4 Types of Sensitive Content You Must NEVER Upload ( Attention❗️)
+
+1️⃣ Unpublished papers, experimental data, research source code (risk of theft or plagiarism)
+2️⃣ ID cards, student IDs, home addresses, banking information (privacy leaks enable targeted scams)
+3️⃣ Campus internal documents, course notes, exam-related content (may contain copyrighted or proprietary teaching materials)
+4️⃣ Private information in resumes (e.g., home phone numbers, confidential internship details that could be exploited by criminals)
+
+陷阱二
+
+AI“搞诈骗”
+——换脸语音以假乱真，套路防不胜防
+
+随着AI生成技术平民化，2026年AI诈骗2.0来袭，专门瞄准大学生群体，兼职、刷单、助学金、冒充导师/亲友，每一种套路都让人难辨真假！
+
+大学生高发AI诈骗场景：
+
+1️⃣ AI换脸冒充导师，发微信/视频让你转“科研经费”“报名费”
+2️⃣ AI语音克隆亲友/辅导员，谎称紧急情况催你转账
+3️⃣ AI生成虚假兼职、刷单链接，承诺高佣金，实则骗钱盗号
+4️⃣ AI伪造助学金通知、校园缴费信息，诱导你输入学号、支付密码
+
+AI “Pulling Scams” 
+— Deepfake Faces and Voices That Are Almost Indistinguishable from Real
+
+As AI generation tools become more accessible, AI scam 2.0 has arrived in 2026, specifically targeting university students. Part-time job scams, click-farming tricks, financial aid fraud, and impersonation of advisors or family members — each one is harder to spot than the last!
+
+Common AI Scam Scenes Targeting College Students
+
+1️⃣ Deepfake advisors: video calls or texts asking you to transfer “research funds” or “registration fees”
+2️⃣ AI voice clones of family members or advisors: urgent requests for money transfers
+3️⃣ AI-generated fake part-time job or click-farming links: promising high commissions but actually stealing money and accounts
+4️⃣ AI-faked financial aid notices or campus payment requests: tricking you into entering student IDs and passwords
+
+大学生AI安全使用指南
+
+Student’s Guide to AI Safety
+
+1
+
+数据安全：优先选择学校提供的君谋AI，数据安全更有保障！敏感内容先脱敏（打码、替换关键信息），定期清理AI对话历史。
+
+2
+
+防骗底线：视频/语音通话必须二次核验（电话回拨、随机提问），不点不明链接、不扫陌生二维码，转账前务必当面或电话确认。
+
+3
+
+使用原则：不把AI当“万能工具”，不依赖AI处理涉密、隐私内容，不随意授权AI智能体（比如小龙虾）获取手机、电脑高权限。
+
+4
+
+应急处理：发现隐私泄露、疑似诈骗，立即停止使用相关AI，联系官方客服处理，必要时报警求助。
+
+1
+
+Data Security: Use the university-provided XIPU AI for reliable data security. Desensitize sensitive content (blur or replace key info) before uploading, and regularly clear your AI chat history.
+
+2
+
+Scam Prevention: Always verify video or voice calls with a second channel (call back, ask random questions). Don’t click unknown links or scan suspicious QR codes. Always confirm in person or by phone before transferring money.
+
+3
+
+Usage Principles: Don’t treat AI as a “universal tool.” Avoid using it for sensitive or private information. Don’t casually grant AI agents (e.g., “OpenClaw”) high-level access to your phone or computer.
+
+4
+
+Emergency Response: If you suspect a privacy leak or scam, stop using the AI immediately, contact official support, and report to the police if necessary.
+
+最后提醒 Final Reminder
+
+AI是随身瑞士军刀，不是万无一失的“葵花宝典”！2026年AI升级了“技能树”，风险也随之攀升。守好隐私底线、长点防骗神经，AI才能成为你可靠的助力！
+
+AI is your pocket Swiss Army knife, not an infallible “magic manual.” In 2026, AI has leveled up — and so have the risks. Guard your privacy, stay alert, and only then can AI become a truly reliable assistant for you!
+
+往期推荐
+
+信息安全专栏
+
+案例一 网络钓鱼篇 | 警惕假熟人假邮件
+案例二 网络钓鱼篇 | “系统安全提醒”，真安全吗？
+案例三 网站外链篇 | 警惕网站外链
+案例四 网站外链篇 | 小杨的崩溃周五
+案例五 境外敏感站点篇 | 警惕境外敏感站点
+案例六 境外敏感站点篇 | 网络连接有边界，“科学上网”不科学
+案例七 服务器安全管理篇 | 便利or风险？内网穿透案例警示
+案例八 私人终端潜在的安全风险篇 | 校园网私人终端之危
+案例九 私人终端潜在的安全风险篇 | 网络攻防赛，竟触发校园安全警报
+
+OpenClaw（“小龙虾”应用）安全风险预警及防护建议
+
+👇新生必读：
+一个"钓鱼佬"的自白（上）：那些藏在"开学通知"里的钩子
+一个"钓鱼佬"的自白（中）：那些被我们盯上的"数字软肋"
+一个"钓鱼佬"的自白（下）：最后说说那些"防住我们的人"
+
+*本文章所有图片均由AI生成
+
+如有IT问题 欢迎联系
+
+XJTLU IT Service Centre
+
+is the central hub that connects all IT services on campus. 
+Please feel free to submit IT requests here: https://esupport.xjtlu.edu.cn/ticket/create/step1
+
+SIP
+
+Email: IT@xjtlu.edu.cn
+TEL:  0512 - 88161250
+Location: Room 956A, Central Building
+
+Service Hour: 9:00-12:00, 13:00-17:00 on weekdays
+
+XEC
+
+Email: IT.TC@xjtlu.edu.cn
+TEL:  0512 - 88970505
+Location: Reception 11/12, H Building
+
+Service Hour: 9:00-12:00, 13: 00-17:00 on weekdays
+
+编辑：Fengshi Shen
+新媒体：Xinyan Yu
+监制：Yiwei Zeng, Li Pan
+
+看展、听曲、做手工、沉浸式互动……解锁苏州的N种打开方式！
+
+查专利、找技术、寻合作：西浦正式获批技术与创新支持中心

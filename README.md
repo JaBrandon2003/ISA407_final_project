@@ -133,7 +133,7 @@
 | 方法 | 路径 | 说明 | 返回 |
 | --- | --- | --- | --- |
 | POST | `/v1/articles:ingest` | 单篇入库（multipart 文件，或 JSON：`title, url, account, publish_time, html`） | `202 {doc_id, task_id, status:"processing"}` |
-| POST | `/v1/articles:batch-ingest` | 批量导入（URL 列表 / HTML 目录 / zip），管理端脚本使用 | `202 {task_id, accepted, skipped}` |
+| POST | `/v1/articles:batch-ingest` | 批量导入（上传 zip，解压后为若干 json：`title/account/content/publish_time/url`），管理端脚本使用 | `202 {task_id, accepted, skipped}` |
 | GET | `/v1/articles/{doc_id}` | 入库状态与统计 | `{doc_id, status, chunk_count, account, publish_time, error}` |
 | GET | `/v1/articles?account=&publish_after=&cursor=` | 文章列表（游标分页） | `{items[], next_cursor}` |
 | DELETE | `/v1/articles/{doc_id}` | 删除文章及其全部分片 | `204` |
