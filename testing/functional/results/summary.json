@@ -1,0 +1,55 @@
+{
+ "cases": 52,
+ "by_result": {
+  "blocked": 1,
+  "pass": 46,
+  "fail": 5
+ },
+ "pass_rate_of_executed": 0.902,
+ "by_module": {
+  "Registration": {
+   "blocked": 1,
+   "pass": 8
+  },
+  "Login": {
+   "pass": 5
+  },
+  "Sessions": {
+   "pass": 6
+  },
+  "Q&A": {
+   "pass": 10,
+   "fail": 1
+  },
+  "Generation control": {
+   "pass": 4,
+   "fail": 1
+  },
+  "Citations": {
+   "pass": 2
+  },
+  "Files": {
+   "fail": 1,
+   "pass": 4
+  },
+  "Isolation": {
+   "pass": 2
+  },
+  "Security": {
+   "fail": 2,
+   "pass": 1
+  },
+  "Export": {
+   "pass": 2
+  },
+  "Mobile layout": {
+   "pass": 2
+  }
+ },
+ "defects": 11,
+ "defects_by_severity": {
+  "critical": 3,
+  "major": 7,
+  "suggestion": 1
+ }
+}

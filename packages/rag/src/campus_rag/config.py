@@ -37,6 +37,15 @@ class Settings:
     mongo_db: str
     chunk_tokens: int
     chunk_overlap_ratio: float
+    # dense = vector search only (original behaviour); hybrid = vector + BM25 fused with RRF
+    retrieval_mode: str = "dense"
+    # translate non-Chinese queries to Chinese before retrieval (extra LLM call per English query)
+    query_translate: bool = False
+    # characters of each candidate shown to the LLM reranker; 300 hides evidence that sits later
+    # in a 500-token chunk (rag_eval FINDINGS F7: 800 recovers it, but prompts get longer)
+    rerank_content_chars: int = 300
+    # timeout (s) of one rerank LLM call; on timeout the retrieval order is kept
+    rerank_timeout: float = 30.0
 
 
 @lru_cache
@@ -59,4 +68,8 @@ def get_settings() -> Settings:
         mongo_db=os.getenv("MONGO_DB", "campus_agent"),
         chunk_tokens=int(os.getenv("CHUNK_TOKENS", "500")),
         chunk_overlap_ratio=float(os.getenv("CHUNK_OVERLAP_RATIO", "0.2")),
+        retrieval_mode=os.getenv("RETRIEVAL_MODE", "dense").strip().lower(),
+        query_translate=os.getenv("QUERY_TRANSLATE", "0").strip().lower() in {"1", "true", "yes"},
+        rerank_content_chars=int(os.getenv("RERANK_CONTENT_CHARS", "300")),
+        rerank_timeout=float(os.getenv("RERANK_TIMEOUT", "30")),
     )

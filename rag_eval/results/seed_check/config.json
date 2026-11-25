@@ -1,0 +1,34 @@
+{
+  "split": "dev",
+  "n_questions": 7,
+  "verified_only": false,
+  "configs": [
+    {
+      "name": "dense",
+      "chunk": "c500_o20_p",
+      "method": "dense",
+      "top_k": 10,
+      "final_k": 3,
+      "rerank": false,
+      "rrf_k": 60
+    },
+    {
+      "name": "hybrid",
+      "chunk": "c500_o20_p",
+      "method": "hybrid",
+      "top_k": 10,
+      "final_k": 3,
+      "rerank": false,
+      "rrf_k": 60
+    },
+    {
+      "name": "system",
+      "chunk": "c500_o20_p",
+      "method": "dense",
+      "top_k": 10,
+      "final_k": 3,
+      "rerank": true,
+      "rrf_k": 60
+    }
+  ]
+}

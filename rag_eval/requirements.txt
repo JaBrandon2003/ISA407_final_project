@@ -1,0 +1,5 @@
+openai>=1.40
+numpy>=1.26
+jieba>=0.42
+pymilvus>=2.5
+matplotlib>=3.8
