@@ -38,6 +38,8 @@ def http_json(
     url = f"{settings.rag_base_url.rstrip('/')}{path}"
     body = json.dumps(payload).encode("utf-8") if payload is not None else None
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    if settings.internal_token:
+        headers["X-Internal-Token"] = settings.internal_token
     wait = timeout or settings.http_timeout
 
     last_error: Exception | None = None

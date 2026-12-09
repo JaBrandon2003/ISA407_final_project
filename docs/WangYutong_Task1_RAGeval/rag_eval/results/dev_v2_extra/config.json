@@ -1,0 +1,33 @@
+{
+  "split": "dev",
+  "n_questions": 65,
+  "verified_only": false,
+  "configs": [
+    {
+      "name": "hybrid_tr+rerank",
+      "chunk": "c500_o20_p",
+      "method": "hybrid",
+      "top_k": 10,
+      "final_k": 3,
+      "rerank": true,
+      "rrf_k": 60,
+      "w_dense": 1.0,
+      "w_bm25": 1.0,
+      "max_per_doc": 0,
+      "translate": true
+    },
+    {
+      "name": "dense_tr+rerank",
+      "chunk": "c500_o20_p",
+      "method": "dense",
+      "top_k": 10,
+      "final_k": 3,
+      "rerank": true,
+      "rrf_k": 60,
+      "w_dense": 1.0,
+      "w_bm25": 1.0,
+      "max_per_doc": 0,
+      "translate": true
+    }
+  ]
+}

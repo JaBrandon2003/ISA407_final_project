@@ -1,26 +1,40 @@
-"""检索服务：向量召回 top10 → LLM 精排 top3。
+"""检索服务：召回 top10 → LLM 精排 top3。
 
 设计要点（对应 README「LLM 精排（10 → 3）」）：
 - 精排只调用一次 LLM，输入带序号的候选，输出严格 JSON；禁止逐条打分。
-- 主模型失败自动切备用模型；仍失败则按向量相似度降级取前 3。
+- 主模型失败自动切备用模型；仍失败则按召回顺序降级取前 3。
 - 精排结果不回写 Milvus。
+
+召回阶段（RETRIEVAL_MODE / QUERY_TRANSLATE，默认与原行为一致）：
+- dense：仅向量召回。
+- hybrid：向量召回 + 内存 BM25（jieba 分词，基于 Milvus 中已有分片文本构建）→ RRF 融合。
+- QUERY_TRANSLATE=1：问题不含中文时先译成中文，向量用原文和译文各检索一次取最高分，BM25 用译文。
+  依据见 rag_eval/（dev 集：证据召回 0.82 → 0.93）。
 """
 
 from __future__ import annotations
 
 import json
 import re
+import threading
 import time
 from dataclasses import asdict, dataclass, field
 
+import numpy as np
 from openai import OpenAI
 from pymilvus import MilvusClient
 
 from .config import Settings, get_settings
 from .embedding import Embedder
+from .lexical import TRANSLATE_PROMPT, BM25Index, needs_translation, rrf_fuse
+
+# hybrid 模式下每路召回的深度，以及内存 BM25 索引的刷新周期（秒；入库后最迟这么久生效）
+HYBRID_DEPTH = 50
+LEXICAL_TTL_SECONDS = 600
+_OUTPUT_FIELDS = ["pk", "doc_id", "chunk_index", "content", "title", "account", "publish_time", "meta"]
 
 # 每个候选送入精排的正文截断长度（中文字符 ≈ token）
-RERANK_CONTENT_CHARS = 300
+RERANK_CONTENT_CHARS = 300  # default only; the live value is Settings.rerank_content_chars
 
 RERANK_SYSTEM_PROMPT = (
     "你是校园资讯检索的相关性评审。给定一个问题和若干候选文章片段，"
@@ -90,11 +104,83 @@ class Retriever:
         self._llm = OpenAI(
             api_key=self.settings.llm_api_key,
             base_url=self.settings.llm_base_url,
-            timeout=30.0,  # 精排单次调用超时，避免主备切换被拉长
+            timeout=self.settings.rerank_timeout,  # 精排单次调用超时，避免主备切换被拉长
             max_retries=0,  # 由本模块自己做主备切换，SDK 不再重试
         )
+        self._lexical: BM25Index | None = None
+        self._lexical_rows: list[dict] = []
+        self._lexical_built_at = 0.0
+        self._lexical_lock = threading.Lock()
+        self._translations: dict[str, str] = {}
 
     # ------------------------------------------------------------------ 召回
+    @staticmethod
+    def _to_chunk(entity: dict, score: float) -> RetrievedChunk:
+        meta = entity.get("meta") or {}
+        return RetrievedChunk(
+            pk=entity["pk"],
+            doc_id=entity["doc_id"],
+            chunk_index=entity["chunk_index"],
+            content=entity["content"],
+            title=entity["title"],
+            account=entity.get("account") or "",
+            publish_time=entity.get("publish_time") or 0,
+            url=meta.get("url", ""),
+            vector_score=score,
+        )
+
+    def _dense(self, queries: list[str], limit: int, expr: str) -> list[RetrievedChunk]:
+        """向量近邻召回；多个查询（原文 + 译文）时每个分片取最高分。"""
+        vectors = self.embedder.embed_texts(queries)
+        hits = self.milvus.search(
+            collection_name=self.settings.milvus_collection,
+            data=vectors,
+            limit=limit,
+            filter=expr,
+            output_fields=_OUTPUT_FIELDS,
+        )
+        best: dict[str, RetrievedChunk] = {}
+        for per_query in hits:
+            for hit in per_query:
+                chunk = self._to_chunk(hit["entity"], float(hit["distance"]))
+                if chunk.pk not in best or chunk.vector_score > best[chunk.pk].vector_score:
+                    best[chunk.pk] = chunk
+        return sorted(best.values(), key=lambda c: c.vector_score, reverse=True)[:limit]
+
+    def _lexical_index(self) -> tuple[BM25Index, list[dict]]:
+        """从 Milvus 读出全部分片文本，构建内存 BM25（带 TTL，入库后自动刷新）。"""
+        with self._lexical_lock:
+            if self._lexical is None or time.time() - self._lexical_built_at > LEXICAL_TTL_SECONDS:
+                rows = self.milvus.query(
+                    collection_name=self.settings.milvus_collection,
+                    filter='pk != ""',
+                    output_fields=_OUTPUT_FIELDS,
+                    limit=16384,
+                )
+                self._lexical = BM25Index([r["content"] for r in rows])
+                self._lexical_rows = rows
+                self._lexical_built_at = time.time()
+            return self._lexical, self._lexical_rows
+
+    def _translate(self, query: str) -> str | None:
+        """把非中文问题译成中文；失败返回 None（不影响主链路）。"""
+        if query in self._translations:
+            return self._translations[query]
+        try:
+            resp = self._llm.chat.completions.create(
+                # 翻译是轻任务：优先用备用（更快的）模型，与 rag_eval 中评测时使用的模型一致
+                model=self.settings.llm_model_fallback or self.settings.llm_model,
+                messages=[{"role": "user", "content": TRANSLATE_PROMPT.format(q=query)}],
+                temperature=0,
+                timeout=15.0,
+            )
+            text = (resp.choices[0].message.content or "").strip()
+        except Exception:  # noqa: BLE001 - 翻译失败时退回原文检索
+            return None
+        if text:
+            self._translations[query] = text
+        return text or None
+
     def retrieve(
         self,
         query: str,
@@ -103,57 +189,52 @@ class Retriever:
         account: str | None = None,
         publish_after: int | None = None,
     ) -> list[RetrievedChunk]:
-        """向量近邻召回。"""
-        vector = self.embedder.embed_texts([query])[0]
-
+        """召回 top_k 个分片（dense 或 hybrid，见模块说明）。"""
         filters = []
         if account:
             filters.append(f'account == "{account}"')
         if publish_after:
             filters.append(f"publish_time >= {int(publish_after)}")
-        expr = " and ".join(filters) if filters else None
+        expr = " and ".join(filters)
 
-        hits = self.milvus.search(
-            collection_name=self.settings.milvus_collection,
-            data=[vector],
-            limit=top_k,
-            filter=expr or "",
-            output_fields=[
-                "pk",
-                "doc_id",
-                "chunk_index",
-                "content",
-                "title",
-                "account",
-                "publish_time",
-                "meta",
-            ],
-        )
+        queries, lexical_query = [query], query
+        if self.settings.query_translate and needs_translation(query):
+            translated = self._translate(query)
+            if translated:
+                queries.append(translated)
+                lexical_query = translated
 
-        chunks: list[RetrievedChunk] = []
-        for hit in hits[0]:
-            entity = hit["entity"]
-            meta = entity.get("meta") or {}
-            chunks.append(
-                RetrievedChunk(
-                    pk=entity["pk"],
-                    doc_id=entity["doc_id"],
-                    chunk_index=entity["chunk_index"],
-                    content=entity["content"],
-                    title=entity["title"],
-                    account=entity.get("account") or "",
-                    publish_time=entity.get("publish_time") or 0,
-                    url=meta.get("url", ""),
-                    vector_score=float(hit["distance"]),
-                )
+        if self.settings.retrieval_mode != "hybrid":
+            return self._dense(queries, top_k, expr)
+
+        depth = max(top_k * 5, HYBRID_DEPTH)
+        dense = self._dense(queries, depth, expr)
+        index, rows = self._lexical_index()
+        allowed = None
+        if account or publish_after:
+            allowed = np.array(
+                [
+                    (not account or (r.get("account") or "") == account)
+                    and (not publish_after or (r.get("publish_time") or 0) >= int(publish_after))
+                    for r in rows
+                ],
+                dtype=bool,
             )
-        return chunks
+        lexical = index.search(lexical_query, depth, allowed)
+
+        by_pk: dict[str, RetrievedChunk] = {c.pk: c for c in dense}
+        for i, _score in lexical:
+            pk = rows[i]["pk"]
+            if pk not in by_pk:  # 仅被 BM25 召回：没有向量分数，记 0
+                by_pk[pk] = self._to_chunk(rows[i], 0.0)
+        fused = rrf_fuse([[c.pk for c in dense], [rows[i]["pk"] for i, _ in lexical]], top_k)
+        return [by_pk[pk] for pk, _ in fused]
 
     # ------------------------------------------------------------------ 精排
     def _build_rerank_prompt(self, query: str, candidates: list[RetrievedChunk]) -> str:
         lines = [f"问题：{query}", "", "候选片段："]
         for i, chunk in enumerate(candidates, start=1):
-            body = chunk.content[:RERANK_CONTENT_CHARS].replace("\n", " ")
+            body = chunk.content[: self.settings.rerank_content_chars].replace("\n", " ")
             lines.append(f"[{i}] 标题：{chunk.title}")
             lines.append(f"    内容：{body}")
         lines.append("")
@@ -219,8 +300,8 @@ class Retriever:
             except Exception as exc:  # noqa: BLE001 - 逐级降级
                 error = f"{model}: {exc}"
 
-        # 全部模型失败：按向量分数降级
-        fallback = sorted(candidates, key=lambda c: c.vector_score, reverse=True)[:top_n]
+        # 全部模型失败：按召回顺序降级（dense 模式下即向量分数降序；hybrid 下为融合顺序）
+        fallback = candidates[:top_n]
         return fallback, True, "", error
 
     # ------------------------------------------------------------------ 对外

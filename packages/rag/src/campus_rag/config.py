@@ -37,6 +37,14 @@ class Settings:
     mongo_db: str
     chunk_tokens: int
     chunk_overlap_ratio: float
+    # dense = 仅向量召回；hybrid = 向量 + BM25，RRF 融合
+    retrieval_mode: str = "dense"
+    # 非中文问题先译成中文再检索（每次英文提问多一次轻量 LLM 调用）
+    query_translate: bool = False
+    # 每个候选送入精排的正文截断长度；300 会漏掉 500 token 分片后半段的证据
+    rerank_content_chars: int = 300
+    # 单次精排调用超时；超时则保留召回顺序
+    rerank_timeout: float = 30.0
 
 
 @lru_cache
@@ -59,4 +67,8 @@ def get_settings() -> Settings:
         mongo_db=os.getenv("MONGO_DB", "campus_agent"),
         chunk_tokens=int(os.getenv("CHUNK_TOKENS", "500")),
         chunk_overlap_ratio=float(os.getenv("CHUNK_OVERLAP_RATIO", "0.2")),
+        retrieval_mode=os.getenv("RETRIEVAL_MODE", "dense").strip().lower(),
+        query_translate=os.getenv("QUERY_TRANSLATE", "0").strip().lower() in {"1", "true", "yes"},
+        rerank_content_chars=int(os.getenv("RERANK_CONTENT_CHARS", "300")),
+        rerank_timeout=float(os.getenv("RERANK_TIMEOUT", "30")),
     )

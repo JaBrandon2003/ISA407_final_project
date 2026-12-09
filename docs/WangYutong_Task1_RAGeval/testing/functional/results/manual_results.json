@@ -1,0 +1,52 @@
+{
+ "REG-01": {
+  "result": "blocked",
+  "actual": "Not executable on the local stack: sending the code needs the SMTP account in .env; the local send attempt (2026-11-24) failed with an SMTP TLS handshake timeout (502). Must be run on the public site with a real student mailbox.",
+  "evidence": "API log 2026-11-24 send-code 502"
+ },
+ "LOG-04": {
+  "result": "pass",
+  "actual": "UI: after 退出登录 the token is removed from localStorage and the page goes to /login; browser Back and reloading / both end on /login. Note: the old JWT is still accepted by the API (stateless token, no server-side revocation) -> D-11 (suggestion).",
+  "evidence": "browser check 2026-11-24"
+ },
+ "LOG-05": {
+  "result": "pass",
+  "actual": "After reloading the page the user stays logged in (token kept in localStorage).",
+  "evidence": "browser check 2026-11-24"
+ },
+ "SES-06": {
+  "result": "pass",
+  "actual": "Session with 6 messages fetched with limit=2: 3 pages, newest page first, ascending order inside each page (seq 5,6 | 3,4 | 1,2), no duplicates.",
+  "evidence": "API check"
+ },
+ "QA-10": {
+  "result": "fail",
+  "actual": "Upstream failures do produce a clear message (\"检索服务暂时不可用…\", or status=failed with an error event), but only after about 3 minutes, because the agent retries slow searches; see D-07. During the account-overdue period (LLM 400) messages ended as status=failed with empty content.",
+  "evidence": "evidence/D-07_1_retrieval_unavailable.jpg"
+ },
+ "GEN-03": {
+  "result": "pass",
+  "actual": "PATCH saves the edited user message and marks the session context dirty (API). The UI does not visibly mark later answers as stale; recorded as an observation, not a defect.",
+  "evidence": "results/api_results.json"
+ },
+ "CIT-01": {
+  "result": "pass",
+  "actual": "Citation URL equals the original mp.weixin.qq.com URL of the article with the same title; the link is shown and clickable in the answer.",
+  "evidence": "evidence/QA-01_QA-02_answer_with_source.jpg"
+ },
+ "SEC-04": {
+  "result": "fail",
+  "actual": "Configuration review: deploy/docker-compose.yml publishes Attu on 0.0.0.0:8002 and apps/api/启动说明.md runs the API on 0.0.0.0:8000 with public Swagger. External reachability of the public server was NOT probed (team rule: no security tests on the public server).",
+  "evidence": "D-01, D-02"
+ },
+ "MOB-01": {
+  "result": "pass",
+  "actual": "375x812: no horizontal scroll (scrollWidth = 375); sidebar becomes a drawer; chat, answer and citation link usable. Minor issues: header buttons 退出/导出 wrap to two lines (D-09); the drawer stays open after creating a new session.",
+  "evidence": "evidence/MOB-01_*.jpg"
+ },
+ "MOB-02": {
+  "result": "pass",
+  "actual": "768x1024: two-column layout, no horizontal scroll, answer readable; header buttons also wrap (D-09).",
+  "evidence": "browser check 2026-11-24"
+ }
+}

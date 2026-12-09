@@ -538,9 +538,9 @@ async def session_upload_bytes(session_id: str) -> int:
     oid = to_oid(session_id)
     if oid is None:
         return 0
-    rows = await get_db().files.aggregate(
-        [{"$match": {"session_id": oid}}, {"$group": {"_id": None, "total": {"$sum": "$size"}}}]
-    ).to_list(1)
+    pipeline = [{"$match": {"session_id": oid}}, {"$group": {"_id": None, "total": {"$sum": "$size"}}}]
+    cursor = await get_db().files.aggregate(pipeline)
+    rows = await cursor.to_list(1)
     return int(rows[0]["total"]) if rows else 0
 
 

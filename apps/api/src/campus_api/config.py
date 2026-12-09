@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     jwt_expire_minutes: int = 60 * 24 * 7
     dev_user_id: str = "dev-user"
     admin_token: str = ""
+    # 内部服务调用（Agent → 知识库只读接口）的共享令牌；为空则关闭该通道
+    internal_token: str = ""
 
     # 注册验证码邮件（QQ 邮箱 SMTP）
     smtp_host: str = "smtp.qq.com"

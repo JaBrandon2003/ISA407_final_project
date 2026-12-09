@@ -142,7 +142,7 @@ services:
     environment:
       MILVUS_URL: milvus:19530
     ports:
-      - "0.0.0.0:8002:3000"
+      - "127.0.0.1:8002:3000"
     networks: [campus-net]
     depends_on:
       milvus:

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { Progress } from '../../types'
 
 const props = defineProps<{
@@ -16,6 +16,23 @@ const label = computed(() => {
   if (cancelled.value) return '已停止生成'
   return props.progress?.label || '正在思考…'
 })
+
+/** 已用时：长耗时步骤（如检索）让用户知道仍在进行。 */
+const elapsed = ref(0)
+let timer: ReturnType<typeof setInterval> | null = null
+
+onMounted(() => {
+  timer = setInterval(() => {
+    elapsed.value += 1
+  }, 1000)
+})
+
+onBeforeUnmount(() => {
+  if (timer !== null) {
+    clearInterval(timer)
+    timer = null
+  }
+})
 </script>
 
 <template>
@@ -28,7 +45,10 @@ const label = computed(() => {
     <div class="body">
       <div class="row">
         <span class="label">{{ label }}</span>
-        <span v-if="!failed && !cancelled" class="percent">{{ percent }}%</span>
+        <span v-if="!failed && !cancelled" class="meta">
+          <span v-if="elapsed >= 3" class="elapsed">{{ elapsed }}s</span>
+          <span class="percent">{{ percent }}%</span>
+        </span>
       </div>
       <div
         class="track"
@@ -99,6 +119,20 @@ const label = computed(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.elapsed {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.8;
 }
 
 .percent {

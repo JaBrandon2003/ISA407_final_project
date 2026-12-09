@@ -1,0 +1,27 @@
+{
+  "dev": {
+    "date": "2026-11-24 20:06",
+    "annotator": "wyt",
+    "kept": 63,
+    "edited": 1,
+    "discarded": 1,
+    "undecided": 0,
+    "discarded_items": [
+      {
+        "qid": "dev-046",
+        "type": "multi_doc",
+        "question": "西浦有哪些学生的研究方向涉及人工智能（AI），他们各自的研究内容是什么？",
+        "comment": "open-ended: more AI students exist in the corpus than the two gold articles; no single correct answer."
+      }
+    ]
+  },
+  "test": {
+    "date": "2026-11-24 20:06",
+    "annotator": "wyt",
+    "kept": 138,
+    "edited": 6,
+    "discarded": 0,
+    "undecided": 0,
+    "discarded_items": []
+  }
+}

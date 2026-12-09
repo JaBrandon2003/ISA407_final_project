@@ -6,14 +6,29 @@
 
 from __future__ import annotations
 
+import hmac
+
 from fastapi import Header, HTTPException
 
 from campus_api import repositories as repo
 from campus_api.auth import decode_access_token
 from campus_api.config import settings
 
+INTERNAL_USER_ID = "internal-service"
 
-async def current_user(authorization: str | None = Header(default=None)) -> str:
+
+async def current_user(
+    authorization: str | None = Header(default=None),
+    x_internal_token: str | None = Header(default=None),
+) -> str:
+    # 内部服务（Agent 的只读知识库工具）用共享令牌调用，不对外暴露
+    if (
+        settings.internal_token
+        and x_internal_token
+        and hmac.compare_digest(x_internal_token, settings.internal_token)
+    ):
+        return await repo.ensure_user(INTERNAL_USER_ID)
+
     if settings.jwt_secret:
         if not authorization:
             raise HTTPException(status_code=401, detail="请先登录")

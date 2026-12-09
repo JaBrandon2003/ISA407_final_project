@@ -35,6 +35,7 @@ class AgentSettings:
     max_steps: int
     http_timeout: float
     search_timeout: float
+    internal_token: str = ""
 
 
 @lru_cache
@@ -54,4 +55,5 @@ def get_settings() -> AgentSettings:
         http_timeout=float(os.getenv("AGENT_HTTP_TIMEOUT", "3")),
         # 检索含 LLM 精排，耗时远高于其它只读接口
         search_timeout=float(os.getenv("AGENT_SEARCH_TIMEOUT", "30")),
+        internal_token=os.getenv("INTERNAL_TOKEN", ""),
     )

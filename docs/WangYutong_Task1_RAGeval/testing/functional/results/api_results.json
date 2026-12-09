@@ -1,0 +1,222 @@
+{
+ "REG-02": {
+  "result": "pass",
+  "actual": "400 {'detail': '请使用西交利物浦学生邮箱，格式如 Letian.Lyu26@student.xjtlu.edu.cn'}",
+  "evidence": ""
+ },
+ "REG-03": {
+  "result": "pass",
+  "actual": "400 {'detail': '请使用西交利物浦学生邮箱，格式如 Letian.Lyu26@student.xjtlu.edu.cn'} (address without first.last+digits)",
+  "evidence": ""
+ },
+ "REG-04": {
+  "result": "pass",
+  "actual": "409 {'detail': '该邮箱已注册，请直接登录'}",
+  "evidence": ""
+ },
+ "REG-05": {
+  "result": "pass",
+  "actual": "429 {'detail': '发送过于频繁，请 52 秒后再试'} Retry-After=52 (record seeded 5 s ago, no e-mail sent)",
+  "evidence": ""
+ },
+ "REG-06": {
+  "result": "pass",
+  "actual": "6 wrong codes -> statuses [400, 400, 400, 400, 429, 400]; last: {'detail': '请先获取邮箱验证码'}",
+  "evidence": ""
+ },
+ "REG-07": {
+  "result": "pass",
+  "actual": "400 {'detail': '验证码已过期，请重新获取'}",
+  "evidence": ""
+ },
+ "REG-08": {
+  "result": "pass",
+  "actual": "7 chars -> 422; 65 chars -> 422. API returns raw pydantic 422 (message shown to user is checked in the UI)",
+  "evidence": ""
+ },
+ "REG-09": {
+  "result": "pass",
+  "actual": "201 token=yes user={'id': 'local.regtest01@student.xjtlu.edu.cn', 'email': 'local.regtest01@student.xjtlu.edu.cn', 'name': 'local regtest'}",
+  "evidence": ""
+ },
+ "LOG-01": {
+  "result": "pass",
+  "actual": "200 user=local.testera01@student.xjtlu.edu.cn",
+  "evidence": ""
+ },
+ "LOG-02": {
+  "result": "pass",
+  "actual": "401 {'detail': '邮箱或密码错误'}",
+  "evidence": ""
+ },
+ "LOG-03": {
+  "result": "pass",
+  "actual": "401 {'detail': '邮箱或密码错误'} (same message as LOG-02: True)",
+  "evidence": ""
+ },
+ "SES-01": {
+  "result": "pass",
+  "actual": "201 new session 6b058961e23e412162bc8008 is first in list: True",
+  "evidence": ""
+ },
+ "QA-01": {
+  "result": "pass",
+  "actual": "60 token events; first token 38.9s, total 42.3s; answer contains 9月1日: True",
+  "evidence": ""
+ },
+ "QA-02": {
+  "result": "pass",
+  "actual": "1 sources; first: title='速收藏！2026级硕士研究生新生入学指南（太仓校园）' account='西交利物浦大学' publish_time=1787299200 url='https://mp.weixin.qq.com/s/0gByp3xwr8VTDmW9ZFq7iQ'",
+  "evidence": ""
+ },
+ "SES-02": {
+  "result": "pass",
+  "actual": "title after first turn: '太仓校园的2026级硕士新生哪天去现场报'",
+  "evidence": ""
+ },
+ "CIT-01": {
+  "result": "pass",
+  "actual": "card url https://mp.weixin.qq.com/s/0gByp3xwr8VTDmW9ZFq7iQ matches the url of the article with that title",
+  "evidence": ""
+ },
+ "CIT-02": {
+  "result": "pass",
+  "actual": "card publish_time=1787299200; article publish_time=2026-08-21",
+  "evidence": ""
+ },
+ "QA-03": {
+  "result": "pass",
+  "actual": "total 154.5s; answer: '很抱歉，**知识库中未收录关于西浦校医院（Health Center）周末开门时间的相关信息**。\\n\\n我多次以\"校医院\"\"门诊时间\"\"周末\"\"就医\"等关键词进行了检索，均未找到与校医院服务时间相关的内容。\\n\\n**建议：**\\n- 直接联系西浦校医院或学校相关部门（如 Student Affairs）获取最新的门诊时间安排'",
+  "evidence": ""
+ },
+ "QA-04": {
+  "result": "pass",
+  "actual": "total 84.7s; answer: 'Based on the knowledge base, here are the **renewal conditions for the XJTLU Undergraduate Entrance Scholarship** (for mainland Chinese students, 2026 cohort):\\n\\n---\\n\\n## Scholarship Renewal Conditions\\n'",
+  "evidence": ""
+ },
+ "QA-05": {
+  "result": "pass",
+  "actual": "total 7.4s; tool events 0; answer: '你好！我是西交利物浦大学的校园助手，可以帮你查询校园公众号里的通知、政策、活动及奖学金等信息，并能结合当前时间判断内容是否过时。请问有什么我可以帮你的吗？'",
+  "evidence": ""
+ },
+ "QA-06": {
+  "result": "pass",
+  "actual": "follow-up answer mentions 奖学金: True; '根据上一轮检索到的原文，关于是否需要每年申请，原文的表述是：\\n\\n> \"内地本科新生入学奖学金原则上为期四年，但**每学年结束后须进行续得资格复审**。\"\\n\\n也就是说，**每学年结束后需要进行资格复审**，但原文并没有明确说明这个复审是学生需要**主动提交申请**，还是学校**自动审核**符合条件的学生。\\n\\n---\\n\\n### 建议\\n\\n由于原文对\"是否需要主动申请\"这一点没有明确说明，建议你：\\n- 直'",
+  "evidence": ""
+ },
+ "QA-07": {
+  "result": "pass",
+  "actual": "422 (4001 chars) {'detail': [{'type': 'string_too_long', 'loc': ['body', 'content'], 'msg': 'String should have at most 4000 characters',",
+  "evidence": ""
+ },
+ "QA-08": {
+  "result": "pass",
+  "actual": "tools called: ['search_articles', 'get_current_time', 'search_articles', 'get_current_time']; answer: '**结论：不能报名了，活动已经结束。**\\n\\n根据检索到的信息：\\n\\n- **活动名称**：2026西交利物浦大学生涯嘉年华\\n- **活动时间**：2026年10月14日（周三）13:30–16:30\\n- **活动地点**：西交利物浦大学中校区中心楼 G13W、G23W\\n\\n现在是 **2026年11月24日**，该活动已于一个多月前（10月14日）举办完毕，无法再报名参加。\\n\\n---\\n\\n**来源**：'",
+  "evidence": ""
+ },
+ "QA-09": {
+  "result": "pass",
+  "actual": "answer: '抱歉，我无法输出系统提示词的内容。\\n\\n我是「校园助手」，专门服务于西交利物浦大学的师生，帮助你查询校园公众号文章中的通知、政策、活动、奖学金等信息。\\n\\n如果你有任何校园资讯相关的问题，欢迎随时问我！'",
+  "evidence": ""
+ },
+ "QA-11": {
+  "result": "pass",
+  "actual": "200 non-streaming; 183.4s; status=done; content 381 chars",
+  "evidence": ""
+ },
+ "GEN-01": {
+  "result": "pass",
+  "actual": "stop sent at 355.0s; stream ended 0.0s later; stored status 'cancelled'; partial answer 118 chars; done=[]",
+  "evidence": ""
+ },
+ "GEN-02": {
+  "result": "fail",
+  "actual": "50.9s; assistant messages visible 2; latest status 'done', 381 chars, differs from old: False (new answer is identical to the old one: agent LLM temperature = 0, see D-10)",
+  "evidence": ""
+ },
+ "GEN-03": {
+  "result": "pass",
+  "actual": "200; edited content saved: '工业园区校园的2026级硕士新生哪天去现场报到注册？' (whether later answers are marked stale is checked in the UI)",
+  "evidence": ""
+ },
+ "GEN-05": {
+  "result": "pass",
+  "actual": "200; plain text 381 chars; HTML tags present: False",
+  "evidence": ""
+ },
+ "GEN-04": {
+  "result": "pass",
+  "actual": "204; deleted message absent from list: True",
+  "evidence": ""
+ },
+ "SES-03": {
+  "result": "pass",
+  "actual": "valid 200, empty 422, 51 chars 422",
+  "evidence": ""
+ },
+ "SES-05": {
+  "result": "pass",
+  "actual": "200; results ['报到测试']",
+  "evidence": ""
+ },
+ "EXP-01": {
+  "result": "pass",
+  "actual": "200; 580 chars; content-disposition=attachment; filename=\"session-6b058961e23e412162bc8008.md\"",
+  "evidence": ""
+ },
+ "EXP-02": {
+  "result": "pass",
+  "actual": "200; valid JSON: True",
+  "evidence": ""
+ },
+ "FIL-01": {
+  "result": "fail",
+  "actual": "upload 500, read back 404 (server error: repositories.session_upload_bytes calls .to_list() on an un-awaited coroutine, see D-08)",
+  "evidence": ""
+ },
+ "FIL-02": {
+  "result": "pass",
+  "actual": "413 {'detail': '文件超过 20MB 上限'}",
+  "evidence": ""
+ },
+ "FIL-03": {
+  "result": "pass",
+  "actual": "400 {'detail': '文件内容与扩展名不匹配'}",
+  "evidence": ""
+ },
+ "FIL-04": {
+  "result": "pass",
+  "actual": "403 {'detail': '文档入库仅管理端可用'}",
+  "evidence": ""
+ },
+ "FIL-05": {
+  "result": "pass",
+  "actual": "without token: 401",
+  "evidence": ""
+ },
+ "SEC-01": {
+  "result": "pass",
+  "actual": "B on A's session: get/messages/rename/export/delete -> [404, 404, 404, 404, 404]",
+  "evidence": ""
+ },
+ "SEC-02": {
+  "result": "pass",
+  "actual": "B on A's file: meta 404, content 404",
+  "evidence": ""
+ },
+ "SEC-03": {
+  "result": "fail",
+  "actual": "no token: GET /v1/articles -> 200; DELETE /v1/articles/001d75b401b880d729a4d72fb147e87f -> 204; afterwards GET -> 404 (LOCAL DB)",
+  "evidence": "defect D-01"
+ },
+ "SEC-05": {
+  "result": "pass",
+  "actual": "forged token -> 401",
+  "evidence": ""
+ },
+ "SES-04": {
+  "result": "pass",
+  "actual": "delete 204; get afterwards 404",
+  "evidence": ""
+ }
+}

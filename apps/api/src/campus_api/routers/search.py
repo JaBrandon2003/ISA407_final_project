@@ -6,9 +6,10 @@ import asyncio
 import time
 
 from campus_rag.retrieval import SearchResult
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from campus_api import metrics
+from campus_api.security import current_user
 from campus_api.schemas import RerankInfo, SearchHit, SearchRequest, SearchResponse
 from campus_api.services import get_retriever
 from campus_api.utils import parse_publish_after
@@ -35,7 +36,7 @@ def _to_hits(result: SearchResult) -> list[SearchHit]:
 
 
 @router.post("/search", response_model=SearchResponse)
-async def search(payload: SearchRequest) -> SearchResponse:
+async def search(payload: SearchRequest, user_id: str = Depends(current_user)) -> SearchResponse:
     filters: dict = {}
     if payload.filters.account:
         filters["account"] = payload.filters.account[0]

@@ -13,6 +13,7 @@ from campus_rag.ingest import hash_id
 from fastapi import (
     APIRouter,
     BackgroundTasks,
+    Depends,
     File,
     HTTPException,
     Query,
@@ -23,6 +24,7 @@ from fastapi import (
 from pydantic import ValidationError
 
 from campus_api import db, metrics
+from campus_api.security import current_user
 from campus_api.schemas import (
     ArticleIngestRequest,
     ArticleListItem,
@@ -225,7 +227,7 @@ async def _run_batch(task_id: str, items: list[dict]) -> None:
     status_code=202,
     openapi_extra=_INGEST_OPENAPI,
 )
-async def ingest_article(request: Request, background: BackgroundTasks) -> IngestAccepted:
+async def ingest_article(request: Request, background: BackgroundTasks, user_id: str = Depends(current_user)) -> IngestAccepted:
     """单篇入库：JSON（纯文本）或 multipart/form-data（txt 文件）。"""
     content_type = request.headers.get("content-type", "")
 
@@ -331,6 +333,7 @@ def _parse_zip(raw: bytes) -> tuple[list[dict], int]:
 async def batch_ingest(
     background: BackgroundTasks,
     file: UploadFile = File(..., description="zip 包，解压后为若干 json 文件"),  # noqa: B008 - FastAPI 依赖注入写法
+    user_id: str = Depends(current_user),
 ) -> BatchAccepted:
     """批量入库：上传 zip，包内每个 json 为 `{title, account, content, publish_time, url?}`。"""
     items, skipped = _parse_zip(await file.read())
@@ -368,6 +371,7 @@ async def list_articles(
     publish_after: str | None = Query(default=None, description="发布时间下限，ISO 日期或 Unix 秒"),
     cursor: str | None = Query(default=None, description="上一页返回的 next_cursor"),
     limit: int = Query(default=20, ge=1, le=100),
+    user_id: str = Depends(current_user),
 ) -> ArticleListResponse:
     query: dict = {}
     if account:
@@ -403,7 +407,7 @@ async def list_articles(
 
 
 @router.get("/articles/{doc_id}", response_model=ArticleStatus)
-async def get_article(doc_id: str) -> ArticleStatus:
+async def get_article(doc_id: str, user_id: str = Depends(current_user)) -> ArticleStatus:
     doc = await _articles().find_one({"_id": doc_id}, {"text": 0})
     if doc is None:
         raise HTTPException(status_code=404, detail=f"文章不存在: {doc_id}")
@@ -420,7 +424,7 @@ async def get_article(doc_id: str) -> ArticleStatus:
 
 
 @router.delete("/articles/{doc_id}", status_code=204)
-async def delete_article(doc_id: str) -> Response:
+async def delete_article(doc_id: str, user_id: str = Depends(current_user)) -> Response:
     doc = await _articles().find_one({"_id": doc_id}, {"_id": 1})
     if doc is None:
         raise HTTPException(status_code=404, detail=f"文章不存在: {doc_id}")
@@ -443,7 +447,7 @@ async def delete_article(doc_id: str) -> Response:
 
 
 @router.post("/articles/{doc_id}:reindex", response_model=IngestAccepted, status_code=202)
-async def reindex_article(doc_id: str, background: BackgroundTasks) -> IngestAccepted:
+async def reindex_article(doc_id: str, background: BackgroundTasks, user_id: str = Depends(current_user)) -> IngestAccepted:
     doc = await _articles().find_one({"_id": doc_id})
     if doc is None:
         raise HTTPException(status_code=404, detail=f"文章不存在: {doc_id}")

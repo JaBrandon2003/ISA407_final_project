@@ -20,7 +20,7 @@ _semaphores: dict[str, asyncio.Semaphore] = {}
 _active: dict[str, asyncio.Task] = {}
 
 TOOL_LABELS: dict[str, tuple[str, str]] = {
-    "search_articles": ("retrieving", "正在检索公众号文章…"),
+    "search_articles": ("retrieving", "正在检索公众号文章（约 10–30 秒）…"),
     "get_article": ("reading", "正在阅读文章全文…"),
     "list_articles": ("listing", "正在浏览文章列表…"),
     "list_accounts": ("accounts", "正在查询公众号列表…"),

@@ -1,0 +1,46 @@
+{
+  "split": "dev",
+  "n_questions": 65,
+  "verified_only": false,
+  "configs": [
+    {
+      "name": "bm25",
+      "chunk": "c500_o20_p",
+      "method": "bm25",
+      "top_k": 10,
+      "final_k": 3,
+      "rerank": false,
+      "rrf_k": 60,
+      "w_dense": 1.0,
+      "w_bm25": 1.0,
+      "max_per_doc": 0,
+      "translate": false
+    },
+    {
+      "name": "hybrid",
+      "chunk": "c500_o20_p",
+      "method": "hybrid",
+      "top_k": 10,
+      "final_k": 3,
+      "rerank": false,
+      "rrf_k": 60,
+      "w_dense": 1.0,
+      "w_bm25": 1.0,
+      "max_per_doc": 0,
+      "translate": false
+    },
+    {
+      "name": "hybrid_tr",
+      "chunk": "c500_o20_p",
+      "method": "hybrid",
+      "top_k": 10,
+      "final_k": 3,
+      "rerank": false,
+      "rrf_k": 60,
+      "w_dense": 1.0,
+      "w_bm25": 1.0,
+      "max_per_doc": 0,
+      "translate": true
+    }
+  ]
+}

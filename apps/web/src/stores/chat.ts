@@ -9,7 +9,7 @@ import { useSessionStore } from './session'
 import { useUiStore } from './ui'
 
 const TOOL_HINTS: Record<string, string> = {
-  search_articles: '正在检索公众号文章…',
+  search_articles: '检索需要一些时间，请稍候…',
   get_article: '正在读取文章全文…',
   list_articles: '正在浏览文章列表…',
   list_accounts: '正在查询公众号列表…',
@@ -48,6 +48,8 @@ export const useChatStore = defineStore('chat', () => {
   let smoothTimer: ReturnType<typeof setInterval> | null = null
   let smoothMessage: Message | null = null
   let smoothTarget = 0
+  let smoothLastEvent = 0
+  let creepAt = 0
 
   function stopSmoothing(): void {
     if (smoothTimer !== null) {
@@ -56,18 +58,38 @@ export const useChatStore = defineStore('chat', () => {
     }
     smoothMessage = null
     smoothTarget = 0
+    smoothLastEvent = 0
+    creepAt = 0
   }
 
+  /**
+   * 进度平滑：
+   * - 有新的后端进度时快速逼近目标值；
+   * - 目标值长时间不动（如 RAG 检索 10–30 秒）时缓慢“爬升”，
+   *   最多爬到目标 +12%，避免进度条看起来卡死。
+   */
   function startSmoothing(message: Message): void {
     stopSmoothing()
     smoothMessage = message
     smoothTarget = message.progress?.percent ?? 0
+    smoothLastEvent = Date.now()
+    creepAt = smoothLastEvent
     smoothTimer = setInterval(() => {
       const progress = smoothMessage?.progress
       if (!progress) return
-      if (progress.percent >= smoothTarget) return
-      const step = Math.max(1, Math.ceil((smoothTarget - progress.percent) / 4))
-      progress.percent = Math.min(smoothTarget, progress.percent + step)
+      if (progress.percent < smoothTarget) {
+        const step = Math.max(1, Math.ceil((smoothTarget - progress.percent) / 4))
+        progress.percent = Math.min(smoothTarget, progress.percent + step)
+        return
+      }
+      const now = Date.now()
+      if (now - smoothLastEvent < 1200 || progress.percent >= Math.min(smoothTarget + 12, 94)) {
+        return
+      }
+      if (now - creepAt >= 1200) {
+        creepAt = now
+        progress.percent += 1
+      }
     }, 350)
   }
 
@@ -80,7 +102,10 @@ export const useChatStore = defineStore('chat', () => {
     if (data?.label) message.progress.label = String(data.label)
     if (data?.detail) message.progress.detail = data.detail
     smoothMessage = message
-    smoothTarget = Math.max(smoothTarget, percent)
+    smoothLastEvent = Date.now()
+    creepAt = smoothLastEvent
+    // 爬升可能已越过真实进度，目标值不能低于当前显示值，否则会倒退/停住
+    smoothTarget = Math.max(smoothTarget, percent, message.progress.percent)
   }
 
   const busy = computed(() => Boolean(streaming.value))
