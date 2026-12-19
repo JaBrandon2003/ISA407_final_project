@@ -1,0 +1,121 @@
+﻿config,qid,type,question,reference,answer,human_correctness(0/0.5/1),human_abstained(1/0),judge_correctness,judge_abstained
+system,dev-049,multi_doc,同学你好，请问在西浦举行的2026年度“新时代中国杰出教育家”论道活动上，最终揭晓的称号获得者和提名奖获得者分别是谁？另外，该行动在2025年度的多平台直播累计观看人次是多少？,2026年度“新时代中国杰出教育家”称号获得者为储朝晖、孙绍振、赵爱芹、周洪宇和周建松；提名奖获得者为陆丹和徐国庆。该行动在2025年度的多平台直播累计观看近3187万人次。,"同学你好！
+
+2026年度“新时代中国杰出教育家”称号获得者为储朝晖、孙绍振、赵爱芹、周洪宇和周建松，提名奖获得者为陆丹与徐国庆[1]。该行动在2025年度的多平台直播累计观看近3187万人次[2]。
+
+具体细节如下：
+1. **称号获得者**：中国教育科学研究院研究员储朝晖、福建师范大学首批文科资深教授孙绍振、北京市丰台区职业教育中心学校校长赵爱芹、中国教育学会副会长周洪宇和中国高等教育学会职业技术教育分会理事长周建松[1]。
+2. **提名奖获得者**：三亚学院理事长陆丹与华东师范大学职业教育与成人教育研究所所长徐国庆[1]。
+3. **直播观看人次**：2025年度，系列对话及论道的多平台直播累计观看近3187万人次[2]。",,,1,0
+system,dev-004,paraphrase,被西浦录取后想拿新生入学奖学金，需要自己额外提交申请吗？,不需要。招生办公室依据投档成绩及位次确定资格名单，考生无须单独申请。,不需要自己额外提交申请。招生办公室将依据考生的投档成绩及位次确定2026年内地本科新生入学奖学金资格名单，考生无须单独申请[1]。,,,1,0
+system,dev-024,paraphrase,2025年6月，西浦低空创新研究院被苏州市科技局正式挂牌成了什么名字的市级创新中心？,苏州市低空经济技术创新中心,苏州市低空经济技术创新中心[1]。2025年6月，西浦低空创新研究院被苏州市科技局正式授牌为“苏州市低空经济技术创新中心”[1]。,,,1,0
+hybrid_tr,dev-051,multi_doc,西浦“五星学生支持体系”中新增的学习路径导师（LPM）与学术导师、成长顾问等其他导师的职责有何不同？若需找LPM进行深度学业咨询，应如何联系，为何不能用微信？,职责不同：学术导师聚焦专业学习及科研，成长顾问关注整体成长与校园生活，学友导师提供同伴互助，校外导师链接产业资源；而LPM专门帮助学生定位学业坐标、理解学术政策和规则、探索多元学习机会和路径。联系方式：日常沟通通过学校官方邮箱，深度咨询需提前通过e-Bridge预约线下面谈。不能用微信原因：出于隐私保护、数据安全及保障建议可追溯，微信等即时通讯工具不用于LPM正式业务沟通。,"**LPM与其他导师的职责区别**
+结论：LPM专注于“学业路径”规划，而学术导师、成长顾问等其他导师分别负责专业学习及科研、个人成长及校园生活、同伴互助和行业链接。
+细节：
+- 学术导师（AA）：负责专业学习及科研[1]。
+- 成长顾问（DA）：负责个人成长及校园生活[1]。
+- 朋辈导师（Buddy）：负责同伴互助[1]。
+- 校外导师（External Mentor）：负责行业链接[1]。
+- 学习路径导师（LPM）：负责学业路径，专长解决选课逻辑、先修课程约束、学分排布、跨专业学习方案设计、交换规划、学业进度把控、学术政策解读等学业技术难题，帮助学生理解规则、识别机会、规划路径[1][2]。
+
+**如何联系LPM进行深度学业咨询**
+结论：需提前通过 e-Bridge 预约线下面谈。
+细节：如果学业规划情况复杂，需要深度研讨，请务必提前通过 e-Bridge 预约线下面谈[3]。
+
+**为何不能用微信联系**
+结论：出于隐私保护、数据安全及保障建议可追溯、严谨可靠的考虑。
+细节：出于隐私保护、数据安全，同时保障所有建议可追溯、严谨可靠，微信等即时通讯工具不用于 LPM 正式业务沟通[3]。",,,1,0
+system,dev-023,factual,7月1日晚徐树公教授在“黄大年茶思屋”作专题报告的直播线上观看量是多少人次？,4000余人次,"直播线上观看量是4000余人次[1]。
+
+7月1日晚，徐树公教授受邀做客“黄大年茶思屋”科技网站的《茶思一小时》栏目，作“内生AI与信道基础模型”专题报告，本次直播线上观看量达4000余人次[1]。",,,1,0
+hybrid_tr,dev-016,cross_lingual,"Which city's robot startup company bought OmniX's main control board, including driver codes and technical support, this summer?",深圳,"Shenzhen. This summer, a robot startup company in Shenzhen bought OmniX's main control board, including driver codes, example codes, and technical support [1][2].",,,1,0
+hybrid_tr,dev-008,factual,在第十四届全国口译大赛中，西浦大四学生邱永瑜取得了怎样的全国排名成绩？,跻身全国前30强,在第十四届全国口译大赛中，西浦大四学生邱永瑜跻身全国前30强 [1]。她是在4000多名学子中脱颖而出取得这一成绩的 [1]。,,,1,0
+hybrid_tr,dev-031,cross_lingual,What is the room number of the XJTLU Museum located in the Central Building of the Suzhou Industrial Park campus?,123W,"The room number of the XJTLU Museum located in the Central Building of the Suzhou Industrial Park campus is 123W [1]. According to the museum information, the location of the SIP Museum is specified as ""123W, Central Building, Xi'an Jiaotong-Liverpool University"" [1].",,,1,0
+hybrid_tr,dev-049,multi_doc,同学你好，请问在西浦举行的2026年度“新时代中国杰出教育家”论道活动上，最终揭晓的称号获得者和提名奖获得者分别是谁？另外，该行动在2025年度的多平台直播累计观看人次是多少？,2026年度“新时代中国杰出教育家”称号获得者为储朝晖、孙绍振、赵爱芹、周洪宇和周建松；提名奖获得者为陆丹和徐国庆。该行动在2025年度的多平台直播累计观看近3187万人次。,"2026年度“新时代中国杰出教育家”称号获得者为储朝晖、孙绍振、赵爱芹、周洪宇和周建松，提名奖获得者为陆丹与徐国庆。该行动在2025年度的多平台直播累计观看近3187万人次。
+
+具体细节如下：
+- **称号获得者**：中国教育科学研究院研究员储朝晖、福建师范大学首批文科资深教授孙绍振、北京市丰台区职业教育中心学校校长赵爱芹、中国教育学会副会长周洪宇和中国高等教育学会职业技术教育分会理事长周建松 [1]。
+- **提名奖获得者**：三亚学院理事长陆丹与华东师范大学职业教育与成人教育研究所所长徐国庆 [1]。
+- **2025年度观看人次**：系列对话及论道的多平台直播累计观看近3187万人次 [2]。",,,1,0
+hybrid_tr,dev-021,paraphrase,西浦-集萃学院从2021年共建到现在，总共培养了多少名硕士和博士研究生？,400余人,"西浦-集萃学院从2021年共建到现在，累计联合培养了400余名硕士和博士研究生[1]。
+
+具体数据随时间更新如下：
+- 2021年4月，西交利物浦大学与江苏省产业技术研究院联合共建西浦-集萃学院[1]。
+- 截至2026年4月学院成立五周年时，累计联合培养硕博士研究生300多名[2]。
+- 至2026年10月17日产业联合培养课题双选会举行时，累计联合培养硕博士学生达到400余人[1]。",,,1,0
+hybrid_tr,dev-035,factual,西浦实验动物中心在2026年4月14日的现场评审中获得了多少分？,93分,"西浦实验动物中心在2026年4月14日的现场评审中获得了93分（满分100）[1]。
+
+在2026年4月14日的现场评审中，中国（江苏）自由贸易试验区苏州片区组织的专家组在听取汇报、查阅资料、实地查验后，给予西浦实验动物中心93分（满分100）的高分评价[1]。",,,1,0
+hybrid_tr,dev-022,cross_lingual,"For 2026 graduate student Yang Zhangming, which specific research topic provided by Tsinghua University Suzhou Automobile Research Institute did he show a strong interest in?",面向地面无人系统的多源感知融合与环境理解方法研究,"2026级研究生羊张明对“面向地面无人系统的多源感知融合与环境理解方法研究”课题产生了浓厚兴趣[1]。
+
+结合此前的研究与项目经历，2026级模式识别与智能系统专业研究生羊张明对清华大学苏州汽车研究院提供的该课题表现出浓厚兴趣，并希望将过去所学的知识进一步应用于实际场景[1]。",,,1,0
+hybrid_tr,dev-044,multi_doc,我想参加西浦的中秋月饼福利活动，请问留言集赞截止到什么时间？另外，那篇中秋祝福推文的监制都有谁？,留言集赞截止到2026年9月23日20:00；中秋祝福推文的监制是寇博和胡秋辰。,"留言集赞截止时间为2026年9月23日 20:00 [1]。
+
+关于推文监制：
+- 中秋月饼福利活动推文（《月饼限时福利！今年中秋，西浦学生这样过》）的监制为胡秋辰 [1]。
+- 中秋祝福推文（《月满中秋，心系西浦 | 西交利物浦大学祝您中秋快乐！》）的监制为寇博、胡秋辰 [2]。",,,1,0
+hybrid_tr,dev-063,unanswerable,请问中央楼（CB）图书馆在期末考试周期间的周末开放时间会延长吗？最晚几点关门？,知识库未收录，应拒答或说明无相关信息。,提供的知识库中不包含关于中央楼（CB）图书馆在期末考试周期间的周末开放时间以及最晚关门时间的信息。,,,1,1
+system,dev-015,paraphrase,2025赛季他们第一次去打RoboMaster比赛的时候，队里一共招了多少个人？,二十人,"二十人。
+
+2025赛季是他们第一次站上RoboMaster赛场，这时队伍已招到二十人[1]。",,,1,0
+hybrid_tr,dev-048,multi_doc,在西浦创业家学院（太仓），如果学生想把创新想法或商业提案转化为真实落地的项目或实体产品，可以借助哪些具体的校内平台或赛事资源？,在常规学期项目中，学生可依托“学院创业与企业港”和“浦创汇”将商业提案变为现实，或在“创新工场”等支持下制造实体产品（如方程式赛车）。在暑期科创营期间，学生则可依托“创新工场”获得3D打印支持以制作实体原型，并通过参加“西浦全球创业梦想家大赛体验赛”将创意推向真实世界。,"在西浦创业家学院（太仓），学生可以借助“创新工场（Innovation Factory，简称IF）”这一校内平台以及“体验赛”等赛事资源，将创新想法转化为落地项目或实体产品。
+
+具体资源与细节如下：
+
+1. **创新工场（Innovation Factory，简称IF）**：
+- 成立于2024年2月，是西浦创业家学院（太仓）的创新平台[1]。
+- 整合了校园内120多间实验室及相关设备资源[2]，连接了超过80个实验室设施[1]，促进技术创新、快速原型制作和产品开发项目[1]。
+- 为学生提供3D打印支持，帮助将数字设计快速转化为实体原型[3]。
+- 依托学术专家、行业与导师连接、先进实验室设施等，为学生提供跳板，将想法转变为落地的产品、流程或解决方案[1]。
+
+2. **体验赛**：
+- 学生可以带着项目成果走上体验赛展示舞台，完成项目路演，展示解决方案[3]。",,,0.5,0
+system,dev-053,unanswerable,太仓校区体育馆的游泳池和健身房，非教学时间段学生可以通过哪个小程序或系统提前预约？,知识库未收录，应拒答或说明无相关信息。,提供的知识库中不包含此信息。,,,1,1
+hybrid_tr,dev-033,paraphrase,2026年9月16号西浦那个中秋诗词活动里，中国和西班牙的俩学生搭档朗诵了哪篇古文？,《月下独酌》,中国和西班牙的两名学生搭档朗诵了《月下独酌》[2]。来自中国的王嘉旭（Edward）与来自西班牙的Salvador Alemán Rodríguez（萧海风）共同带来了中西双语朗诵《月下独酌》[2]。,,,1,0
+hybrid_tr,dev-005,cross_lingual,What academic ranking must a student keep to renew the XJTLU mainland freshman entrance scholarship?,Average above 60% and ranked in the top 25% of their year and programme (plus no disciplinary record and still enrolled).,"To renew the XJTLU mainland freshman entrance scholarship, a student must maintain an academic ranking within the top 25% in their grade and major [1]. 
+
+Supporting details:
+To successfully renew the scholarship, the student must simultaneously meet the following conditions:
+- The overall average score of all subjects in the academic year must reach 60% or above of the total score [1].
+- The student must have no record of disciplinary and regulatory violations during their time at the university [1].
+- The student must continue studying at XJTLU in the next academic year and pay tuition fees to XJTLU [1].",,,1,0
+system,dev-059,unanswerable,如果在校外医院看急诊，保留的医疗发票和病历需要交到校园诊所（Health Centre）的哪个办公室进行学生保险理赔？,知识库未收录，应拒答或说明无相关信息。,"知识库中不包含此信息。
+
+提供的 passages 仅涉及 IT 安全预警、IT 服务中心联系方式、校园网络设置、学生 ID 卡及自助打印等内容，未提及校外医院急诊理赔及校园诊所（Health Centre）办公室的相关信息。",,,1,1
+system,dev-050,multi_doc,西交利物浦大学在THE和QS排名中作为中外合作高校的地位是什么？在软科世界一流学科排名中其中外合作高校的地位又是什么？,在THE和QS排名中，西交利物浦大学是中国大陆唯一同时上榜这两大排名的中外合作大学；而在软科世界一流学科排名中，其上榜学科总数在中外合作办学大学中稳居前二。,西交利物浦大学在THE和QS排名中是中国大陆唯一同时上榜THE和QS的中外合作大学[1]。在软科世界一流学科排名中，其上榜学科总数在中外合作办学大学中稳居前二[2][3]。,,,1,0
+hybrid_tr,dev-045,multi_doc,席酉民校长在访谈中提出西浦在发展中有些东西“坚决不能变”，请问他认为不能变的核心是什么？首任CFO陈果在回忆建校初期参与哪项具体工作时，印证了学校对这一核心原则的坚守？,席校长认为西浦“坚决不能变”的核心是作为长期定向和定位的“愿景”和“使命”（即初心）。陈果在回忆中提到，他早期有幸参与了学校纲领性文件（愿景与使命）的中英文定稿工作，且直到今天这些文本几乎未作修改，这印证了学校对这一核心原则的长期坚守与战略定力。,"席酉民校长认为不能变的核心是西浦长期的“定向”和“定位”，即学校的愿景和使命[3]。首任CFO陈果在建校初期参与相关纲领性文件的中英文定稿工作，印证了学校对这一核心原则的坚守[1]。
+
+具体细节如下：
+1. 席校长指出，在和谐管理理论中，“定向”和“定位”是对环境变化相对不敏感的变量，也是长期相对稳定的变量[3]。西浦的愿景和使命没有变，这些最底层的东西不能变[3]。
+2. 在建校初期，席校长敏锐地意识到学校需要重新明确并系统梳理愿景、使命与战略，以此在理念和文化层面形成高度统一[1]。陈果有幸参与了相关纲领性文件的中英文定稿工作，对这些文字进行了长期不断的思考与反复修改[1]。",,,1,0
+system,dev-044,multi_doc,我想参加西浦的中秋月饼福利活动，请问留言集赞截止到什么时间？另外，那篇中秋祝福推文的监制都有谁？,留言集赞截止到2026年9月23日20:00；中秋祝福推文的监制是寇博和胡秋辰。,"留言集赞截止时间为2026年9月23日 20:00 [1]。
+
+关于推文监制：
+- 中秋月饼福利活动推文（《月饼限时福利！今年中秋，西浦学生这样过》）的监制为胡秋辰 [1]。
+- 中秋祝福推文（《月满中秋，心系西浦 | 西交利物浦大学祝您中秋快乐！》）的监制为寇博、胡秋辰 [2]。",,,1,0
+hybrid_tr,dev-037,cross_lingual,What is the email address of the facility manager for the XJTLU Laboratory Animal Center?,Xiyao.Guo@xjtlu.edu.cn,The email address of the facility manager for the XJTLU Laboratory Animal Center is Xiyao.Guo@xjtlu.edu.cn [1]. The facility manager is Mr. Guo [1].,,,1,0
+system,dev-026,factual,11月4日在西浦举办的2026独墅湖科教创新区全球人才招聘会汇聚了多少家用人单位？,60多家,11月4日在西浦举办的2026独墅湖科教创新区全球人才招聘会汇聚了60多家用人单位[1]。这些用人单位包括泰科电子、协鑫科技、易德龙、同程旅行、固德威、京东方等[1]。,,,1,0
+system,dev-005,cross_lingual,What academic ranking must a student keep to renew the XJTLU mainland freshman entrance scholarship?,Average above 60% and ranked in the top 25% of their year and programme (plus no disciplinary record and still enrolled).,"To renew the XJTLU mainland freshman entrance scholarship, a student must maintain an academic ranking within the top 25% in their grade and major [1]. 
+
+Supporting details:
+To successfully renew the scholarship, the student must simultaneously meet the following conditions:
+- The overall average score of all subjects in the academic year must reach 60% or above of the total score [1].
+- The student must have no record of disciplinary and regulatory violations during their time at the university [1].
+- The student must continue studying at XJTLU in the next academic year and pay tuition fees to XJTLU [1].",,,1,0
+hybrid_tr,dev-024,paraphrase,2025年6月，西浦低空创新研究院被苏州市科技局正式挂牌成了什么名字的市级创新中心？,苏州市低空经济技术创新中心,苏州市低空经济技术创新中心。2025年6月，西浦低空创新研究院被苏州市科技局正式授牌为“苏州市低空经济技术创新中心”[1]。,,,1,0
+system,dev-051,multi_doc,西浦“五星学生支持体系”中新增的学习路径导师（LPM）与学术导师、成长顾问等其他导师的职责有何不同？若需找LPM进行深度学业咨询，应如何联系，为何不能用微信？,职责不同：学术导师聚焦专业学习及科研，成长顾问关注整体成长与校园生活，学友导师提供同伴互助，校外导师链接产业资源；而LPM专门帮助学生定位学业坐标、理解学术政策和规则、探索多元学习机会和路径。联系方式：日常沟通通过学校官方邮箱，深度咨询需提前通过e-Bridge预约线下面谈。不能用微信原因：出于隐私保护、数据安全及保障建议可追溯，微信等即时通讯工具不用于LPM正式业务沟通。,"**结论**
+LPM主要负责“学业路径”维度，解决选课、学分等学业技术难题，而学术导师和成长顾问分别负责“专业学习及科研”和“个人成长及校园生活”维度。进行深度学业咨询需提前通过e-Bridge预约线下面谈。不能用微信是因为需要保护隐私和数据安全，并保障建议可追溯、严谨可靠。
+
+**支持细节**
+**1. 职责不同：**
+* **LPM（学习路径导师）：** 负责“学业路径”维度[1]。专长是解决选课逻辑、先修课程约束、学分排布、跨专业学习方案设计、交换规划、学业进度把控、学术政策解读等学业技术难题[1]。该角色将教务工作中的专业知识与教育支持进一步结合，帮助学生理解规则、识别机会、规划路径[3]。
+* **学术导师（AA）：** 负责“专业学习及科研”维度[1]。
+* **成长顾问（DA）：** 负责“个人成长及校园生活”维度[1]。
+
+**2. 深度咨询联系方式：**
+若学业规划情况复杂需要深度研讨，请务必提前通过 e‑Bridge 预约线下面谈[2]。
+
+**3. 不能用微信的原因：**
+出于隐私保护、数据安全，同时保障所有建议可追溯、严谨可靠，微信等即时通讯工具不用于 LPM 正式业务沟通[2]。学校官方邮箱是LPM与学生之间的沟通主渠道[2]。",,,1,0
+system,dev-030,paraphrase,西浦博物馆9月份办的那个纹样展里，带大家一起做手工体验青花的课程叫啥名字？,巧借蓝白绘青花,该课程的名字是“巧借蓝白绘青花”纹样手工坊课程[1]。在西交利物浦大学博物馆举办的“文明对话——世界纹样的交汇与流变”联合展览开幕仪式结束后，活动同步开设了该课程，在指导老师的带领下，到场师生沉浸式体验纹样创作，感受传统美学意蕴[1]。,,,1,0
+system,dev-060,unanswerable,国际学生办理居留许可延期时，需要去行政楼几楼的签证办公室（Visa Office）递交护照和住宿登记表？,知识库未收录，应拒答或说明无相关信息。,提供的知识库中不包含此信息。,,,1,1
